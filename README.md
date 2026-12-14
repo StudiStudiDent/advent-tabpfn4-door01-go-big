@@ -11,7 +11,7 @@ Learning curve across 10k / 100k rows for TabPFN-4, up to 2M rows for XGBoost an
 
 Autofit (20 experiments, session `7cb102`) found that **year recovery** is the main driver: Month + DayOfMonth + DayOfWeek pin down the exact calendar date, so the model can recover the year. COVID 2020 had a 9.6% delay rate vs 17–19% in other years — the year signal alone was worth more than all other feature engineering combined. Additional gains came from hub-size counts (airport/route/carrier traffic) and schedule padding (actual vs. median elapsed time per route).
 
-**Note:** year recovery only works within the 2018–2021 training range. On data from 2022+, the year cannot be inferred from Month/Day/DoW and the +4.4% gain largely disappears.
+**Note:** year recovery only works within the 2018–2021 training range. On data from 2022+, the year cannot be inferred from Month/Day/DoW and the ~+0.031 AUC gain largely disappears.
 
 ## How to run
 
@@ -37,12 +37,12 @@ TabPFN-4 leads at 10k and 100k (token budget reached). Tree methods surpass TabP
 
 ### Autofit (100k rows, 20 experiments)
 
-| Model | ROC AUC | vs. Baseline |
+| Model | ROC AUC | vs. Baseline (relative) |
 |-------|---------|-------------|
 | Baseline (plain TabPFN-4) | 0.7063 | — |
-| Best experiment (017 `schedule_padding`) | 0.7370 | +4.4% |
-| Ensemble (7 experiments) | **0.7379** | **+4.5%** |
+| Best experiment (017 `schedule_padding`) | 0.7370 | +4.4% (+0.031 AUC) |
+| Ensemble (7 experiments) | **0.7379** | **+4.5% (+0.032 AUC)** |
 
-The Autofit baseline (0.7063) is higher than the learning curve's 100k result (0.6475) because Autofit used the full 36-feature set including all weather variables; the learning curve used a reduced feature set.
+The Autofit baseline (0.7063) is higher than the learning curve's 100k result (0.6475) for two reasons: Autofit used the full 36-feature set including all weather variables (the learning curve used 9 features), and Autofit's score is cross-validated on in-distribution 2018–2021 data while the learning curve scores on the held-out 2022+ test set (where year recovery doesn't transfer).
 
 Full results: `results/learning_curve_results.csv` and `results/learning_curve_plot.png`.
