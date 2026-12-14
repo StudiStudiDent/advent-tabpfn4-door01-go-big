@@ -16,10 +16,9 @@ Autofit (20 experiments, session `7cb102`) found that **year recovery** is the m
 ## How to run
 
 ```bash
-pip install tabpfn-client xgboost lightgbm scikit-learn pandas matplotlib
+pip install tabpfn-client xgboost lightgbm scikit-learn pandas matplotlib huggingface-hub
 export TABPFN_TOKEN=<your_token>
-python 01_download.py          # downloads data from HuggingFace (Zenodo-ML/US-Domestic-Flight-Arrival-Delay-2018-2024)
-python 02_build_features.py    # feature engineering + train/test split
+python 01_download.py          # downloads + splits data from HuggingFace (Zenodo-ML/US-Domestic-Flight-Arrival-Delay-2018-2024)
 python 03_learning_curve.py    # learning curve: TabPFN-4 vs XGBoost vs LightGBM
 python 04_autofit_run.py       # Autofit on 100k sample (requires Autofit plugin, not on PyPI)
 ```
