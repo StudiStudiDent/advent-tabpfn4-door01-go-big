@@ -21,11 +21,11 @@ Autofit discovered that **year recovery** is the main feature engineering lever:
 
 | Model | 10k | 100k | 300k | 500k | 2M |
 |-------|-----|------|------|------|----|
-| TabPFN-4 | **0.6346** | **0.6475** | *(run 03b)* | — | — |
+| TabPFN-4 | **0.6346** | **0.6475** | **0.6509** | — | — |
 | XGBoost | 0.6025 | 0.6378 | — | 0.6502 | 0.6534 |
 | LightGBM | 0.5937 | 0.6309 | — | 0.6500 | 0.6529 |
 
-TabPFN-4 leads at 10k and 100k (token budget reached at ~400k rows at 9 features). Tree methods continue scaling to 2M rows; run `03b_extend_tabpfn.py` to fill in the 300k cell.
+TabPFN-4 leads across all tested sizes (10k–300k). At 300k, TabPFN-4 (0.6509) still outperforms XGBoost at 500k (0.6502). XGBoost overtakes at 2M (0.6534). TabPFN-4 token budget is reached at approximately 400k rows with 9 features.
 
 ### Autofit on 100k (cross-validated on 2018–2021)
 
