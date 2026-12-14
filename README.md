@@ -1,6 +1,7 @@
 # Advent of TabPFN-4 — Door 1: Go Big
 
-**Track A: Bigger is Better**  
+**Track: "Get the most out of it"**  
+
 Dataset: BTS Airline On-Time Performance (US flight delays, 2018–2021 training / 2022+ test)
 
 ## Setup
