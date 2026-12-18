@@ -152,17 +152,17 @@ def plot_results(df):
     except ImportError:
         print("matplotlib not available, skipping plot")
         return
-    colors = {"TabPFN-4": "#e63946", "XGBoost": "#457b9d", "LightGBM": "#2a9d8f"}
+    colors = {"TabPFN-4": "#e63946", "XGBoost": "#457b9d", "LightGBM": "#2a9d8f", "SAP-RPT-1.6": "#f4a261"}
     fig, ax = plt.subplots(figsize=(9, 5))
     for model, grp in df.groupby("model"):
         grp = grp.sort_values("train_size")
         ax.plot(grp["train_size"], grp["roc_auc"], marker="o",
                 label=model, color=colors.get(model))
     ax.set_xscale("log")
-    ax.set_xlabel("Training rows")
+    ax.set_xlabel("Training rows (context size for RPT)")
     ax.set_ylabel("ROC-AUC")
-    ax.set_ylim(0.5, 1.0)
-    ax.set_title("US Flight Delay (ArrDel15) — Learning Curve\nTabPFN-4 vs XGBoost vs LightGBM")
+    ax.set_ylim(0.5, 0.70)
+    ax.set_title("US Flight Delay (ArrDel15) — Learning Curve\nTabPFN-4 vs XGBoost vs LightGBM vs SAP-RPT-1.6")
     ax.legend()
     ax.grid(True, alpha=0.3)
     out = RESULTS_DIR / "learning_curve_plot.png"
